@@ -1,0 +1,36 @@
+declaration:
+  description: "Rolli taotlus esmasel sisselogimisel. Õnnestumine: 201 taotlus registreeritud. Ebaõnnestumine: 400 ettevõtte registrikood puudub. Issue: #25, #26"
+  allowlist:
+    body:
+      - field: companyCode
+        type: string
+        description: "Ettevõtte registrikood"
+      - field: role
+        type: string
+        description: "Taotletav roll"
+  returns:
+    - field: requestId
+      type: string
+    - field: status
+      type: string
+    - field: error
+      type: string
+
+check_company:
+  switch:
+    - condition: ${incoming.body.companyCode == null || incoming.body.companyCode == ''}
+      next: missing_company
+  next: ok
+
+ok:
+  return:
+    requestId: "RR-0001"
+    status: "PENDING"
+  status: 201
+  next: end
+
+missing_company:
+  return:
+    error: "COMPANY_CODE_REQUIRED"
+  status: 400
+  next: end

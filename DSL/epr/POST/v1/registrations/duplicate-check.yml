@@ -1,0 +1,33 @@
+declaration:
+  description: "Dubleeringu kontroll registrikoodi järgi. Õnnestumine: 200 vaba. Ebaõnnestumine: 409 olemasolev registreering (viide). Issue: #5"
+  allowlist:
+    body:
+      - field: registryCode
+        type: string
+        description: "Ettevõtte registrikood"
+  returns:
+    - field: available
+      type: boolean
+    - field: existingRegistrationId
+      type: string
+    - field: error
+      type: string
+
+check_code:
+  switch:
+    - condition: ${incoming.body.registryCode == '87654321'}
+      next: duplicate
+  next: ok
+
+ok:
+  return:
+    available: true
+  status: 200
+  next: end
+
+duplicate:
+  return:
+    error: "REGISTRATION_EXISTS"
+    existingRegistrationId: "REG-0007"
+  status: 409
+  next: end

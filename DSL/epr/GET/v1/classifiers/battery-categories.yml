@@ -1,0 +1,34 @@
+declaration:
+  description: "Aku kategooriate klassifikaator (6 kategooriat, versioonitud). Õnnestumine: 200. Ebaõnnestumine: 503 teenus ei vasta (?scenario=unavailable). Issue: #115, #22"
+  returns:
+    - field: version
+      type: string
+    - field: items
+      type: array
+    - field: error
+      type: string
+
+check_scenario:
+  switch:
+    - condition: ${incoming.params.scenario == 'unavailable'}
+      next: unavailable
+  next: ok
+
+ok:
+  return:
+    version: "2026-12-demo"
+    items:
+      - { code: portable, name: "Kaasaskantav aku" }
+      - { code: lmt, name: "Kergtranspordivahendi aku (LMT)" }
+      - { code: sli, name: "Starteraku (SLI)" }
+      - { code: industrial, name: "Tööstusaku" }
+      - { code: ev, name: "Elektrisõiduki aku" }
+      - { code: other, name: "Muu aku" }
+  status: 200
+  next: end
+
+unavailable:
+  return:
+    error: "CLASSIFIER_UNAVAILABLE"
+  status: 503
+  next: end

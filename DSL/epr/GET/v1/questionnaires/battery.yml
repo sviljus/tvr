@@ -1,0 +1,37 @@
+declaration:
+  description: "Akude kohustuse küsimustik (otsustuspuu). Õnnestumine: 200 puu versioon ja küsimused. Ebaõnnestumine: 404 tundmatu kategooria (?category=). Issue: #3, #134"
+  returns:
+    - field: version
+      type: string
+    - field: questions
+      type: array
+    - field: error
+      type: string
+
+check_category:
+  switch:
+    - condition: ${incoming.params.category != null && incoming.params.category != 'portable' && incoming.params.category != 'industrial' && incoming.params.category != 'automotive' && incoming.params.category != 'ev'}
+      next: unknown_category
+  next: ok
+
+ok:
+  return:
+    version: "2026-12-demo"
+    questions:
+      - id: Q1
+        text: "Kas toote akusid Eesti turul kättesaadavaks?"
+        options: ["yes", "no"]
+      - id: Q2
+        text: "Kas te ostate akusid Eesti tarnijalt?"
+        options: ["yes", "no"]
+      - id: Q3
+        text: "Kas akud müüakse teie kaubamärgi all?"
+        options: ["yes", "no"]
+  status: 200
+  next: end
+
+unknown_category:
+  return:
+    error: "UNKNOWN_CATEGORY"
+  status: 404
+  next: end
