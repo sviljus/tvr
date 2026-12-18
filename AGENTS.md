@@ -39,6 +39,7 @@ ArgoCD (manifestid, **arm64**). Harness'i vaikepinu (PostgreSQL, Liquibase, Resq
 | Planeerimine: plaan ja megaplaan | [13-planeerimine.md](docs/harness/13-planeerimine.md) |
 | Dokumentatsioon: liigid, kirjutamine, uuendamine, kontrollid | [14-dokumentatsioon.md](docs/harness/14-dokumentatsioon.md) |
 | Kasutajaliides ja TEDI: oma CSS minimaalne | [15-kasutajaliides.md](docs/harness/15-kasutajaliides.md) |
+| **Kujundaja Kati: kõik kujundusotsused ja UI heakskiit käivad temast läbi** | `.claude/skills/kati-kujundaja/SKILL.md`, agent `kati`, [15 §10](docs/harness/15-kasutajaliides.md) |
 | **Uus projekt: käivitus (`uus_projekt.py`, ligipääsud, tokeni käsk) ja CI alati jälgitud** | [16-uus-projekt.md](docs/harness/16-uus-projekt.md) |
 | Hookid: kontrollid ja push/PR käivitab masin | [17-hookid.md](docs/harness/17-hookid.md) |
 | Korduvad tegevused on parameetriseeritud skriptid; skriptide register | [18-skriptid.md](docs/harness/18-skriptid.md) |

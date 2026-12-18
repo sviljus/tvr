@@ -115,3 +115,16 @@ Oma CSS-i hulk on **mõõdetav ja ei tohi kasvada**.
 - [ ] et/en tekstid, ligipääsetavus, kitsas ekraan
 - [ ] Ekraanipilt PR-is; Playwright voog kontrollitud nähtavalt
 - [ ] TEDI uuenduse korral: rakenduse versioon tõstetud, muudatuste logi, ebavajalik oma CSS kustutatud
+
+## 10. Kujundaja Kati
+
+**Otsus (kasutaja, 2026-12-18):** projekti kujundaja on **Kati** (agent `kati`, skill `kati-kujundaja`).
+Kõik kujundust puudutavad otsused käivad tema kaudu.
+
+- Töö, mis muudab paigutust, komponentide valikut, värve, olekuid, UI tekste või ligipääsetavust, tehakse Kati
+  agendiga või tema heakskiidul.
+- UI muudatuse PR vajab Kati kujunduse heakskiitu (`DESIGN APPROVED`) enne `gh pr ready`. See täiendab review-agendi
+  heakskiitu ([06](06-review-ja-valmis.md)).
+- Kati järgib selle peatüki reegleid. Üldine `frontend-design` skill on mõtteviis, mitte erand: TEDI ja minimaalne
+  oma CSS on ülimuslikud.
+
