@@ -1,0 +1,25 @@
+declaration:
+  description: "Tehniline ühenduskontroll (TK 6.4, etapp 1). Õnnestumine: 200 {status: ok}. Ebaõnnestumine: ?scenario=error -> 503 {error: UNAVAILABLE}. Issue: tehniline, ei ole seotud I etapi issue'ga."
+  returns:
+    - field: status
+      type: string
+    - field: error
+      type: string
+
+check_scenario:
+  switch:
+    - condition: ${incoming.params.scenario == 'error'}
+      next: unavailable
+  next: ok
+
+ok:
+  return:
+    status: "ok"
+  status: 200
+  next: end
+
+unavailable:
+  return:
+    error: "UNAVAILABLE"
+  status: 503
+  next: end
