@@ -1,0 +1,62 @@
+# CI: runs automatically on every pull request and on every push to main or dev.
+# It calls `make ci`, the same command a developer runs before pushing (docs/harness/09-testimine.md section 3.3),
+# so local and CI runs are identical by construction. Do not copy test steps into this file: add them to scripts/.
+name: CI
+
+on:
+  pull_request:
+    branches: [main, dev]
+  push:
+    branches: [main, dev]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    # Runs on the lowest supported Python (3.11, see MIN_PYTHON in uus_projekt_lib) and on the newest one used (3.12).
+    name: make ci (python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12"]
+    timeout-minutes: 30
+    steps:
+      # Actions are pinned by commit SHA (tag in the comment); update them deliberately.
+      - name: Checkout (full history for diff coverage)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
+        with:
+          python-version: ${{ matrix.python }}
+
+      # The user guide (docs/book.toml) is built with a pinned mdbook release; the archive must match the checksum.
+      - name: Install mdbook
+        env:
+          MDBOOK_VERSION: v0.5.4
+          MDBOOK_SHA256: 3f28de05dafca9d0f2eab99c662116b0e37b89b1d96a08f8f430b9eeae958cd7
+        run: |
+          archive="mdbook-${MDBOOK_VERSION}-x86_64-unknown-linux-gnu.tar.gz"
+          curl --fail --silent --show-error --location --output "${RUNNER_TEMP}/${archive}" \
+            "https://github.com/rust-lang/mdBook/releases/download/${MDBOOK_VERSION}/${archive}"
+          echo "${MDBOOK_SHA256}  ${RUNNER_TEMP}/${archive}" | sha256sum --check --strict -
+          mkdir -p "${RUNNER_TEMP}/mdbook"
+          tar -xzf "${RUNNER_TEMP}/${archive}" -C "${RUNNER_TEMP}/mdbook"
+          echo "${RUNNER_TEMP}/mdbook" >> "$GITHUB_PATH"
+
+      # Dev tools (coverage, diff-cover) are pinned in requirements-dev.txt; scripts/lib.sh installs them into .venv.
+      - name: make ci
+        env:
+          BASE: origin/${{ github.base_ref || 'main' }}
+          HUXLEY_PYTHON: python${{ matrix.python }}
+        run: make ci

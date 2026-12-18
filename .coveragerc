@@ -1,0 +1,14 @@
+# Coverage configuration (docs/harness/09-testimine.md section 2): the threshold lives here, in the tool config.
+[run]
+branch = True
+source =
+    scripts/uus_projekt_lib
+    scripts/skriptid_lib
+
+[report]
+fail_under = 90
+show_missing = True
+skip_empty = True
+
+[xml]
+output = coverage/uus_projekt.xml

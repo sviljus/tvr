@@ -1,0 +1,138 @@
+{
+  "id": "demo",
+  "epic": {
+    "summary": "Demo EPIC",
+    "goal": "Eesmärk",
+    "why": "Põhjus",
+    "context": [
+      {
+        "url": "https://wiki.example.org/x",
+        "note": "loe nõue"
+      }
+    ],
+    "scope_in": [
+      "a"
+    ],
+    "scope_out": [
+      "b"
+    ],
+    "risks": [
+      "r"
+    ],
+    "acs": [
+      {
+        "id": "AC-1",
+        "text": "Kui X, siis Y.",
+        "example": "x -> y"
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "T1",
+      "summary": "Tee üks",
+      "covers": [
+        "AC-1"
+      ],
+      "context": "Miks",
+      "confluence": [
+        {
+          "url": "https://wiki.example.org/x",
+          "note": "loe nõue"
+        }
+      ],
+      "prerequisites": [
+        {
+          "what": "DB",
+          "check": "make db"
+        }
+      ],
+      "scope_in": [
+        "i"
+      ],
+      "scope_out": [
+        "o"
+      ],
+      "implementation": {
+        "component": "Ruuter",
+        "files": [
+          "a.yml"
+        ],
+        "notes": "märkus"
+      },
+      "acs": [
+        {
+          "id": "AC-1",
+          "text": "Kui A, siis B.",
+          "example": "a -> b"
+        },
+        {
+          "id": "AC-2",
+          "text": "Kui vigane, siis 400.",
+          "example": "x -> 400",
+          "negative": true
+        }
+      ],
+      "testing": [
+        {
+          "what": "ühik",
+          "command": "make test T=a",
+          "expected": "1 passed"
+        }
+      ],
+      "open_questions": [],
+      "dod_extra": [
+        "lisa"
+      ]
+    },
+    {
+      "id": "T2",
+      "summary": "Tee kaks",
+      "covers": [
+        "AC-1"
+      ],
+      "context": "Miks",
+      "blocked_by": [
+        "T1"
+      ],
+      "confluence": [
+        {
+          "url": "https://wiki.example.org/x",
+          "note": "loe nõue"
+        }
+      ],
+      "prerequisites": [],
+      "scope_in": [
+        "i"
+      ],
+      "scope_out": [
+        "o"
+      ],
+      "implementation": {
+        "component": "Resql",
+        "files": [
+          "b.sql"
+        ],
+        "notes": "n"
+      },
+      "acs": [
+        {
+          "id": "AC-1",
+          "text": "Kui A, siis B.",
+          "example": "a -> b",
+          "negative": true
+        }
+      ],
+      "testing": [
+        {
+          "what": "t",
+          "command": "c",
+          "expected": "e"
+        }
+      ],
+      "open_questions": [
+        "küsimus"
+      ]
+    }
+  ]
+}
