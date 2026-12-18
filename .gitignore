@@ -1,0 +1,17 @@
+
+# Local working notes (docs/harness/12-toologi.md)
+wip/*
+!wip/README.md
+!wip/_mall.md
+!wip/_megaplan-mall.md
+!wip/_testitav-kirjeldus.md
+!wip/_kasutusjuhendi-peatukk-mall.md
+
+# Python tooling (scripts/lib.sh ensure_venv, coverage)
+.venv/
+coverage/
+.coverage
+__pycache__/
+
+# mdbook build output (make ci)
+docs/book/

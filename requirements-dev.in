@@ -1,0 +1,4 @@
+# Direct development dependencies (pinned). requirements-dev.txt is the hash-locked result:
+#   uv pip compile requirements-dev.in --generate-hashes --python-version 3.12 -o requirements-dev.txt
+coverage==7.6.10
+diff-cover==10.0.0
