@@ -1,0 +1,142 @@
+{
+  "components": {
+    "headers": {
+      "X-Trace-Id": {
+        "description": "32-hex trace id extracted from the response's `traceparent`. Ops can grep for this across services.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "traceparent": {
+        "description": "W3C traceparent (`00-<trace_id>-<span_id>-<flags>`) either adopted from the request or generated fresh.",
+        "schema": {
+          "type": "string"
+        }
+      }
+    },
+    "schemas": {
+      "Error": {
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "Auto-generated from the DSL tree on disk. Endpoints reflect files present in DSL/<project>/<METHOD>/*.yml at boot; the spec is regenerated on restart.",
+    "license": {
+      "identifier": "MIT",
+      "name": "MIT"
+    },
+    "title": "Ruuter-on-Rust DSL API",
+    "version": "0.14.0-rc"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/epr/v1/ping": {
+      "get": {
+        "description": "Tehniline ühenduskontroll (TK 6.4, etapp 1). Õnnestumine: 200 {status: ok}. Ebaõnnestumine: ?scenario=error -> 503 {error: UNAVAILABLE}. Issue: tehniline, ei ole seotud I etapi issue'ga.",
+        "operationId": "get_epr_v1_ping",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK",
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/X-Trace-Id"
+              },
+              "traceparent": {
+                "$ref": "#/components/headers/traceparent"
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Bad Request",
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/X-Trace-Id"
+              },
+              "traceparent": {
+                "$ref": "#/components/headers/traceparent"
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/X-Trace-Id"
+              },
+              "traceparent": {
+                "$ref": "#/components/headers/traceparent"
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Service Unavailable",
+            "headers": {
+              "X-Trace-Id": {
+                "$ref": "#/components/headers/X-Trace-Id"
+              },
+              "traceparent": {
+                "$ref": "#/components/headers/traceparent"
+              }
+            }
+          }
+        },
+        "summary": "ping",
+        "tags": [
+          "epr"
+        ]
+      }
+    }
+  },
+  "security": [],
+  "servers": [
+    {
+      "description": "Same-origin (this Ruuter instance)",
+      "url": "/"
+    }
+  ]
+}

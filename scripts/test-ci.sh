@@ -21,6 +21,11 @@ if [ -f docker-compose.yml ]; then
   # 2. Start the CI stack and wait until every service is healthy
   stack_up
 
+  # 2a. The committed OpenAPI spec must equal what Ruuter generates from the DSL now
+  if [ -f docs/specs/openapi.json ]; then
+    step "OpenAPI spec is current" .venv/bin/python scripts/epr_openapi.py generate --check
+  fi
+
   # 3. Integration and API tests (service contract: docs/harness/10-testide-kirjutamine.md section 7)
   if has_service http-tests; then
     step "HTTP integration tests" docker compose "${COMPOSE_FILES[@]}" run --rm http-tests

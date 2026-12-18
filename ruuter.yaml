@@ -1,0 +1,8 @@
+# EPR mock: Ruuter seaded. Ruuterit ennast ei muudeta (TK 3.2); ainult DSL ja see konfiguratsioon.
+port: 8088
+
+# Staatused, mida DSL tohib tagastada. Puuduv staatus asendatakse üldise veaga.
+http_codes_allow_list: [200, 201, 202, 204, 400, 401, 403, 404, 409, 410, 413, 415, 422, 500, 503]
+
+dsl:
+  project: epr

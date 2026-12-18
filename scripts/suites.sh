@@ -46,6 +46,13 @@ fast_suite() {
     skip "DSL" "no DSL/Ruuter"
   fi
 
+  # EPR mock DSL: declaration, issue reference and a success and a failure response per endpoint (TK 5.1.7);
+  # the committed OpenAPI spec must be valid and cover every endpoint (TK 6.1, 8.4)
+  if [ -d DSL/epr ]; then
+    step "EPR DSL checks" python3 scripts/epr_dsl_check.py DSL
+    step "OpenAPI validation" .venv/bin/python scripts/epr_openapi.py validate
+  fi
+
   # SQL: static rules and append-only regression
   if [ -f tests/sql/regression.py ]; then
     step "SQL regression" python3 tests/sql/regression.py
