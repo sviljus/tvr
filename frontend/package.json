@@ -1,6 +1,6 @@
 {
   "name": "epr-mock-frontend",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -11,7 +11,7 @@
     "test": "vitest run --coverage"
   },
   "dependencies": {
-    "@tedi-design-system/react": "^19.1.1",
+    "@tedi-design-system/react": "22.0.0",
     "date-fns": "^4.4.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
