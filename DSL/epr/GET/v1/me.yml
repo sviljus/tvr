@@ -1,0 +1,40 @@
+declaration:
+  description: "Minu profiil ja rollid ettevõtete kaupa. Õnnestumine: 200. Ebaõnnestumine: 401 kui x-role puudub (ei ole sisse logitud). Issue: #24, #26"
+  allowlist:
+    headers:
+      - field: x-role
+        description: "Demonstratsiooni roll (mitte autoriseerimine)"
+  returns:
+    - field: name
+      type: string
+    - field: roles
+      type: array
+    - field: error
+      type: string
+
+check_role:
+  assign:
+    role: ${incoming.headers['x-role']}
+  next: validate
+
+validate:
+  switch:
+    - condition: ${role == null || role == ''}
+      next: unauthorized
+  next: ok
+
+ok:
+  return:
+    name: "Mari Maasikas"
+    roles:
+      - role: ${role}
+        companyCode: "12345678"
+        companyName: "Näidis Akud OÜ"
+  status: 200
+  next: end
+
+unauthorized:
+  return:
+    error: "NOT_AUTHENTICATED"
+  status: 401
+  next: end

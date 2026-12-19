@@ -1,0 +1,41 @@
+declaration:
+  description: "Kohustuse otsus. Õnnestumine: 200 (obligation true = suuna registreerimisele, false = selgitus), tulemus tuleb päringu parameetrist ?outcome=. Ebaõnnestumine: 404 vastused puuduvad (outcome puudub). Issue: #134, #3"
+  returns:
+    - field: obligation
+      type: boolean
+    - field: nextStep
+      type: string
+    - field: explanation
+      type: string
+    - field: error
+      type: string
+
+check_outcome:
+  switch:
+    - condition: ${incoming.params.outcome == 'PRODUCER' || incoming.params.outcome == 'PRIVATE_LABEL'}
+      next: has_obligation
+    - condition: ${incoming.params.outcome != null && incoming.params.outcome != ''}
+      next: no_obligation
+  next: no_answers
+
+has_obligation:
+  return:
+    obligation: true
+    nextStep: "REGISTER"
+    explanation: "Teil on tootjavastutuse kohustus. Jätkake registreerimisega."
+  status: 200
+  next: end
+
+no_obligation:
+  return:
+    obligation: false
+    nextStep: "NONE"
+    explanation: "Tootjavastutuse kohustus puudub. Registreerimine ei ole vajalik."
+  status: 200
+  next: end
+
+no_answers:
+  return:
+    error: "ANSWERS_MISSING"
+  status: 404
+  next: end

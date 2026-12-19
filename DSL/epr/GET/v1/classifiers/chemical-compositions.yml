@@ -1,0 +1,32 @@
+declaration:
+  description: "Keemilise koostise klassifikaator. Õnnestumine: 200. Ebaõnnestumine: 503 teenus ei vasta (?scenario=unavailable). Issue: #115"
+  returns:
+    - field: version
+      type: string
+    - field: items
+      type: array
+    - field: error
+      type: string
+
+check_scenario:
+  switch:
+    - condition: ${incoming.params.scenario == 'unavailable'}
+      next: unavailable
+  next: ok
+
+ok:
+  return:
+    version: "2026-12-demo"
+    items:
+      - { code: li-ion, name: "Liitium-ioon" }
+      - { code: pb, name: "Plii-hape" }
+      - { code: nimh, name: "Nikkel-metallhüdriid" }
+      - { code: other, name: "Muu" }
+  status: 200
+  next: end
+
+unavailable:
+  return:
+    error: "CLASSIFIER_UNAVAILABLE"
+  status: 503
+  next: end

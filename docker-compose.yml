@@ -1,0 +1,24 @@
+# EPR mock: `docker compose up --build` käivitab kogu süsteemi (TK 6.4, 8.4). GUI: http://localhost:8080
+services:
+  ruuter:
+    build:
+      context: .
+      dockerfile: docker/ruuter/Dockerfile
+    mem_limit: 256M
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8088/epr/v1/ping || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+
+  ui:
+    build:
+      context: .
+      dockerfile: docker/ui/Dockerfile
+    depends_on:
+      ruuter:
+        condition: service_healthy
+    mem_limit: 128M
+    ports:
+      - "8080:80"

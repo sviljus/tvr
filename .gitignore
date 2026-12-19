@@ -15,3 +15,11 @@ __pycache__/
 
 # mdbook build output (make ci)
 docs/book/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Playwright
+frontend/test-results/
+frontend/playwright-report/

@@ -1,0 +1,57 @@
+declaration:
+  description: "Küsimustiku vastuste esitamine. Õnnestumine: 200 tulemus PRODUCER, PRIVATE_LABEL või NOT_PRODUCER_NO_PLACING. Ebaõnnestumine: 400 tarnija registrikood puudub, kui ostetakse Eesti tarnijalt. Issue: #134, #3"
+  allowlist:
+    body:
+      - field: placesOnMarket
+        type: boolean
+        description: "Q1"
+      - field: buysFromEstonianSupplier
+        type: boolean
+        description: "Q2"
+      - field: supplierRegistryCode
+        type: string
+        description: "Tarnija registrikood, nõutav kui Q2 on jah"
+      - field: ownBrand
+        type: boolean
+        description: "Q3"
+  returns:
+    - field: outcome
+      type: string
+    - field: error
+      type: string
+
+check_supplier:
+  switch:
+    - condition: ${incoming.body.buysFromEstonianSupplier == true && (incoming.body.supplierRegistryCode == null || incoming.body.supplierRegistryCode == '')}
+      next: supplier_missing
+    - condition: ${incoming.body.placesOnMarket != true}
+      next: not_producer
+    - condition: ${incoming.body.buysFromEstonianSupplier == true && incoming.body.ownBrand != true}
+      next: not_producer
+    - condition: ${incoming.body.buysFromEstonianSupplier == true}
+      next: private_label
+  next: producer
+
+producer:
+  return:
+    outcome: "PRODUCER"
+  status: 200
+  next: end
+
+private_label:
+  return:
+    outcome: "PRIVATE_LABEL"
+  status: 200
+  next: end
+
+not_producer:
+  return:
+    outcome: "NOT_PRODUCER_NO_PLACING"
+  status: 200
+  next: end
+
+supplier_missing:
+  return:
+    error: "SUPPLIER_CODE_REQUIRED"
+  status: 400
+  next: end

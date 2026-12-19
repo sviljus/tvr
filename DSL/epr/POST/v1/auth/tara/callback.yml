@@ -1,0 +1,49 @@
+declaration:
+  description: "TARA mock: tagasipöördumine. Õnnestumine: 200 isik tuvastatud (väljamõeldud isikud). Ebaõnnestumine: 401 kasutaja tühistas (cancelled=true) või eIDAS tunnus puudub. Issue: #25, #23"
+  allowlist:
+    body:
+      - field: personCode
+        type: string
+        description: "Valitud mock-isiku kood"
+      - field: cancelled
+        type: boolean
+        description: "Kasutaja tühistas sisselogimise"
+  returns:
+    - field: personCode
+      type: string
+    - field: name
+      type: string
+    - field: eidas
+      type: string
+    - field: error
+      type: string
+
+check_cancelled:
+  switch:
+    - condition: ${incoming.body.cancelled == true}
+      next: cancelled
+    - condition: ${incoming.body.personCode == null || incoming.body.personCode == ''}
+      next: no_identity
+    - condition: ${incoming.body.personCode == 'EE-NOEIDAS'}
+      next: no_identity
+  next: ok
+
+ok:
+  return:
+    personCode: ${incoming.body.personCode}
+    name: "Mari Maasikas"
+    eidas: "EE/EE/DEMO-0001"
+  status: 200
+  next: end
+
+cancelled:
+  return:
+    error: "AUTH_CANCELLED"
+  status: 401
+  next: end
+
+no_identity:
+  return:
+    error: "EIDAS_IDENTIFIER_MISSING"
+  status: 401
+  next: end

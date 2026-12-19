@@ -1,0 +1,45 @@
+declaration:
+  description: "Äriregistri mock: ettevõtte andmed, EMTAK ja esindusõigus registrikoodi järgi (?registryCode=). Õnnestumine: 200. Ebaõnnestumine: 404 tundmatu registrikood. Issue: #4"
+  returns:
+    - field: registryCode
+      type: string
+    - field: name
+      type: string
+    - field: emtak
+      type: string
+    - field: canRepresent
+      type: boolean
+    - field: error
+      type: string
+
+check_code:
+  switch:
+    - condition: ${incoming.params.registryCode == '12345678'}
+      next: found_free
+    - condition: ${incoming.params.registryCode == '87654321'}
+      next: found_registered
+  next: not_found
+
+found_free:
+  return:
+    registryCode: "12345678"
+    name: "Näidis Akud OÜ"
+    emtak: "27201"
+    canRepresent: true
+  status: 200
+  next: end
+
+found_registered:
+  return:
+    registryCode: "87654321"
+    name: "Juba Registreeritud AS"
+    emtak: "46699"
+    canRepresent: true
+  status: 200
+  next: end
+
+not_found:
+  return:
+    error: "COMPANY_NOT_FOUND"
+  status: 404
+  next: end

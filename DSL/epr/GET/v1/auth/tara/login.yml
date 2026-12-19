@@ -1,0 +1,25 @@
+declaration:
+  description: "TARA mock: sisselogimise algus. Õnnestumine: 200 annab TARA mocki identiteedivaliku aadressi. Ebaõnnestumine: ?scenario=unavailable -> 503. Issue: #25"
+  returns:
+    - field: redirectUrl
+      type: string
+    - field: error
+      type: string
+
+check_scenario:
+  switch:
+    - condition: ${incoming.params.scenario == 'unavailable'}
+      next: unavailable
+  next: ok
+
+ok:
+  return:
+    redirectUrl: "/tara-mock"
+  status: 200
+  next: end
+
+unavailable:
+  return:
+    error: "TARA_UNAVAILABLE"
+  status: 503
+  next: end
